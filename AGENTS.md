@@ -89,3 +89,11 @@ add dependencies, abstractions or infrastructure without an explicit need.
   not Yup messages, PHP translations or database format metadata. Update its
   Finnish column when changing the corresponding frontend translations.
 - Investigation of the WordPress placeholder/count bug is later work.
+
+## Sprint reports
+
+For meaningful work, add or update `sprints/sprint-yyyy-mm-dd.md` using the
+Europe/Helsinki date. Keep the day's discussion, agreed scope and rationale,
+completed changes and verification together. Distinguish local checks from
+confirmed production results. Include the report in Git. Omit credentials,
+personal information, raw operational data, backlogs and TODOs.

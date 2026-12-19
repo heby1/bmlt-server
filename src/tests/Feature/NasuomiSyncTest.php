@@ -452,6 +452,23 @@ class NasuomiSyncTest extends TestCase
         $this->assertSame([102], Meeting::pluck('source_id')->all());
     }
 
+    public function testFinnishStreetNamesInMapLinksPreserveSelectedMarkers(): void
+    {
+        $this->initializeMirror();
+        $this->sourceSnapshot([
+            $this->sourceMeeting(9181, ['karttalinkki' => 'https://www.google.com/maps/place/Hämeenkatu+28,+20700+Turku/@60.4485488,22.2724612,17z/data=!3d60.4485488!4d22.2724612!16s%2Fg%2F11c3q3spdc']),
+            $this->sourceMeeting(9183, ['karttalinkki' => 'https://www.google.com/maps/place/Lähteenkatu+11,+33500+Tampere/@61.4983489,23.7819636,16z/data=!3d61.4983464!4d23.7845439']),
+            $this->sourceMeeting(9184, ['karttalinkki' => 'https://www.google.com/maps/place/L%C3%A4hteenkatu/data=%213d61.4983464%214d23.7845439?label=Häme']),
+        ]);
+
+        $this->assertSame(0, Artisan::call('nasuomi:sync'));
+        foreach ([9181 => [60.4485488, 22.2724612], 9183 => [61.4983464, 23.7845439], 9184 => [61.4983464, 23.7845439]] as $id => [$lat, $lng]) {
+            $meeting = Meeting::where('source_id', $id)->firstOrFail();
+            $this->assertEquals($lat, $meeting->latitude);
+            $this->assertEquals($lng, $meeting->longitude);
+        }
+    }
+
     public function testCameraCoordinatesAreRejectedButVirtualMeetingNeedsNone(): void
     {
         $this->initializeMirror();

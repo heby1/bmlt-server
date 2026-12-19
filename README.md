@@ -53,3 +53,8 @@ LICENSE
 
 The BMLT Server, and all materials in this repository, are made freely available under the
 terms of the [MIT LICENSE](LICENSE).
+
+## Finnish mirror sprint reports
+
+The [daily reports](sprints/) record decisions, completed changes and verification
+for the Finnish mirror. See [AGENTS.md](AGENTS.md) for the reporting convention.

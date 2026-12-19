@@ -624,6 +624,10 @@ class NasuomiSync extends Command
             }
             return [(float) $override['latitude'], (float) $override['longitude']];
         }
+        // Google Maps shares can contain literal UTF-8 street names. Keep existing % escapes intact.
+        if (preg_match('//u', $url)) {
+            $url = preg_replace_callback('/[^\x00-\x7F]+/', static fn ($m) => rawurlencode($m[0]), $url);
+        }
         if ($coordinate = $this->markerCoordinates($url)) {
             return $coordinate;
         }
