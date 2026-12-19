@@ -93,7 +93,11 @@ add dependencies, abstractions or infrastructure without an explicit need.
 ## Sprint reports
 
 For meaningful work, add or update `sprints/sprint-yyyy-mm-dd.md` using the
-Europe/Helsinki date. Keep the day's discussion, agreed scope and rationale,
+Europe/Helsinki date. Put a short `## Changelog` immediately below the date
+heading. Use bullet points to summarize the day's main work, changes, findings
+and fixes. Update the same summary as work progresses.
+
+Below the summary, keep the day's discussion, agreed scope and rationale,
 completed changes and verification together. Distinguish local checks from
 confirmed production results. Include the report in Git. Omit credentials,
 personal information, raw operational data, backlogs and TODOs.
